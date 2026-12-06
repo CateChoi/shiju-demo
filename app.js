@@ -57,6 +57,14 @@ function autoTag(text) {
 
 /* ---------- 检索层 ---------- */
 
+/* 取笔记在某载体下的改写：「发出去」(social) 合并了朋友圈/小红书两种口径，
+ * 优先短而有画面的 moments 版，其次有观点的 rednote 版。 */
+function getRewrite(note, carrierId) {
+  if (!note.rewrites) return null;
+  if (carrierId === "social") return note.rewrites.moments || note.rewrites.rednote || null;
+  return note.rewrites[carrierId] || null;
+}
+
 function scoreNote(note, emotion, carrierId, query) {
   let score = 0;
   const reasons = [];
@@ -66,7 +74,7 @@ function scoreNote(note, emotion, carrierId, query) {
     score += 3; reasons.push("情绪匹配");
   }
   // 2) 载体适配：该笔记有此载体的改写结果，说明 AI 判定过它适配此场景（权重 2）
-  if (carrierId && note.rewrites && note.rewrites[carrierId]) {
+  if (carrierId && getRewrite(note, carrierId)) {
     score += 2; reasons.push("适配当前场景");
   }
   // 3) 查询词关键词覆盖（权重 2）
@@ -173,13 +181,16 @@ function renderResults() {
   // 避免不可用的高分笔记挤掉可用的低分笔记。
   // （随机对照基线同样在此可用池中抽取，保证对照公平。）
   if (state.carrier) {
-    results = results.filter(r => r.note.rewrites && r.note.rewrites[state.carrier]);
+    results = results.filter(r => getRewrite(r.note, state.carrier));
   }
   results = results.slice(0, 5);
 
   // 融合创作：情绪+载体均选中时给出（多条笔记糅合成一条新文案）
+  // 「发出去」(social) 向下兼容朋友圈/小红书两组融合数据
   const fusion = (state.emotion && state.carrier)
-    ? FUSION_REWRITES.find(f => f.emotion === state.emotion && f.carrier === state.carrier)
+    ? FUSION_REWRITES.find(f => f.emotion === state.emotion &&
+        (f.carrier === state.carrier ||
+         (state.carrier === "social" && (f.carrier === "moments" || f.carrier === "rednote"))))
     : null;
 
   if (!results.length && !fusion) {
@@ -190,9 +201,8 @@ function renderResults() {
   let html = "";
 
   // 结果区一句话导读：明确"哪些是生成的、哪些是原句"（解决新旧信息层级混淆）
-  const carrierLabel2 = CARRIERS.find(c => c.id === state.carrier)?.label;
   if (state.carrier) {
-    html += `<div class="results-hint">以下大字均为按「${carrierLabel2}」生成的文案，点「复制文案」即可直接使用；原句出处收在「灵感原文」里，点开可查。</div>`;
+    html += `<div class="results-hint">以下大字均为可直接使用的文案——点「复制文案」拿走就能发；原句出处收在「灵感原文」里，点开可查。</div>`;
   } else if (state.mode === "random") {
     html += `<div class="results-hint">随缘模式：不看心情、不挑场合，随机翻出几句原句。和「懂你」的结果比一比，就知道替你挑的价值在哪——这是本作品的对照实验。</div>`;
   } else {
@@ -225,7 +235,7 @@ function renderResults() {
 
   html += results.map((r) => {
     const n = r.note;
-    const rewrite = state.carrier ? n.rewrites[state.carrier] : null;
+    const rewrite = state.carrier ? getRewrite(n, state.carrier) : null;
     const reasonLine = state.mode === "retrieve"
       ? `检索依据：${r.reasons.join(" · ")}（得分 ${r.score.toFixed(1)}）`
       : "随机抽取（对照基线）";
@@ -269,11 +279,14 @@ function renderResults() {
 function copyNote(id, btn) {
   const n = state.notes.find(x => x.id === id);
   if (!n) return;
-  copyToClipboard(state.carrier && n.rewrites[state.carrier] ? n.rewrites[state.carrier] : n.text, btn);
+  const rewrite = state.carrier ? getRewrite(n, state.carrier) : null;
+  copyToClipboard(rewrite || n.text, btn);
 }
 
 function copyFusion(btn) {
-  const f = FUSION_REWRITES.find(x => x.emotion === state.emotion && x.carrier === state.carrier);
+  const f = FUSION_REWRITES.find(x => x.emotion === state.emotion &&
+    (x.carrier === state.carrier ||
+     (state.carrier === "social" && (x.carrier === "moments" || x.carrier === "rednote"))));
   if (f) copyToClipboard(f.text, btn);
 }
 

@@ -19,14 +19,25 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: var(--paper);
+    background: linear-gradient(180deg, #fbf7f0 0%, #f5edde 100%);
+    background-attachment: fixed;
     color: var(--ink);
     line-height: 1.6;
     padding-bottom: 60px;
   }
   .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
   header { padding: 36px 0 8px; }
-  h1 { font-size: 26px; letter-spacing: 1px; }
+  h1 {
+    font-family: "Kaiti SC", "STKaiti", "KaiTi", "SimSun", serif;
+    font-size: 30px; letter-spacing: 6px; font-weight: 700;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .seal {
+    width: 28px; height: 28px; line-height: 28px; text-align: center;
+    background: #b3432b; color: #fff; border-radius: 5px;
+    font-size: 16px; letter-spacing: 0; font-weight: normal;
+    transform: rotate(-3deg); box-shadow: 0 1px 2px rgba(0,0,0,.15);
+  }
   .tagline { color: var(--muted); margin-top: 4px; font-size: 14px; }
   .badge {
     display: inline-block; margin-top: 10px; font-size: 12px;
@@ -44,8 +55,12 @@
   .card {
     background: var(--card); border: 1px solid var(--line);
     border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;
+    box-shadow: 0 1px 4px rgba(43, 38, 32, .05);
   }
-  .quote { font-size: 16px; white-space: pre-line; }
+  .quote {
+    font-family: "Kaiti SC", "STKaiti", "KaiTi", "SimSun", serif;
+    font-size: 16px; white-space: pre-line; line-height: 1.9;
+  }
   .meta { color: var(--muted); font-size: 13px; margin-top: 8px; }
   .tag {
     display: inline-block; font-size: 12px; background: var(--accent-soft);
@@ -71,8 +86,9 @@
   .result-quote { font-size: 17px; }
   /* 生成文案：界面主角（大字），与"原文摘抄"在视觉上明确区分 */
   .copy-main {
-    font-size: 18px; line-height: 1.8; font-weight: 600;
-    letter-spacing: .3px;
+    font-family: "Kaiti SC", "STKaiti", "KaiTi", "SimSun", serif;
+    font-size: 19px; line-height: 1.9; font-weight: 700;
+    letter-spacing: .5px;
   }
   .fusion-card { border: 2px solid var(--accent); background: #fffdf8; }
   .fusion-label { font-size: 12px; color: var(--accent); letter-spacing: 1px; margin-bottom: 10px; }
@@ -104,7 +120,7 @@
 <div class="wrap">
 
   <header>
-    <h1>拾句</h1>
+    <h1>拾句<span class="seal">拾</span></h1>
     <div class="tagline">把吃灰的读书笔记，在需要的时刻递到你手上。</div>
     <span class="badge">离线演示版 · 检索实时计算，改写为预生成演示数据（完整版接入 LLM）</span>
   </header>
@@ -161,8 +177,8 @@
     <div class="card">
       <strong>这是什么？</strong>
       <p style="margin-top:6px; font-size:14px;">
-        读书笔记常常记下就忘，跟收藏夹一样吃灰；等到发朋友圈、安慰朋友时，才"书到用时方恨少"。
-        拾句把你的摘抄按情绪与场景自动打标，在你需要的时刻召回最贴合的那几句，并按目标载体改写成能直接用的文案。
+        读书笔记常常记下就忘，跟收藏夹一样吃灰；等到发社交媒体、安慰朋友时，才"书到用时方恨少"。
+        拾句把你的摘抄按情绪与场景自动打标，在你需要的时刻帮你想出最贴合的那几句，可以直接取用。
       </p>
     </div>
     <div class="card">
