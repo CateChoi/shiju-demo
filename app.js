@@ -280,14 +280,22 @@ function copyNote(id, btn) {
   const n = state.notes.find(x => x.id === id);
   if (!n) return;
   const rewrite = state.carrier ? getRewrite(n, state.carrier) : null;
-  copyToClipboard(rewrite || n.text, btn);
+  // 合规署名：复制内容自动附带出处（著作权法第24条"适当引用"要求指明作者与作品名称）
+  copyToClipboard(`${rewrite || n.text}\n\n—— 灵感源自《${n.book}》· ${n.author}`, btn);
 }
 
 function copyFusion(btn) {
   const f = FUSION_REWRITES.find(x => x.emotion === state.emotion &&
     (x.carrier === state.carrier ||
      (state.carrier === "social" && (x.carrier === "moments" || x.carrier === "rednote"))));
-  if (f) copyToClipboard(f.text, btn);
+  if (!f) return;
+  // 合规署名：融合文案列出全部灵感来源笔记
+  const sources = (f.sourceIds || [])
+    .map(id => state.notes.find(x => x.id === id))
+    .filter(Boolean)
+    .map(n => `《${n.book}》· ${n.author}`)
+    .join("、");
+  copyToClipboard(`${f.text}\n\n—— 灵感源自 ${sources}`, btn);
 }
 
 function copyToClipboard(text, btn) {
