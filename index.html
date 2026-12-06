@@ -28,15 +28,8 @@
   .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
   header { padding: 36px 0 8px; }
   h1 {
-    font-family: "Kaiti SC", "STKaiti", "KaiTi", "SimSun", serif;
-    font-size: 30px; letter-spacing: 6px; font-weight: 700;
-    display: flex; align-items: center; gap: 12px;
-  }
-  .seal {
-    width: 28px; height: 28px; line-height: 28px; text-align: center;
-    background: #b3432b; color: #fff; border-radius: 5px;
-    font-size: 16px; letter-spacing: 0; font-weight: normal;
-    transform: rotate(-3deg); box-shadow: 0 1px 2px rgba(0,0,0,.15);
+    font-family: "PingFang SC", "Microsoft YaHei Light", "Microsoft YaHei", sans-serif;
+    font-size: 28px; letter-spacing: 5px; font-weight: 300;
   }
   .tagline { color: var(--muted); margin-top: 4px; font-size: 14px; }
   .badge {
@@ -58,7 +51,8 @@
     box-shadow: 0 1px 4px rgba(43, 38, 32, .05);
   }
   .quote {
-    font-family: "Kaiti SC", "STKaiti", "KaiTi", "SimSun", serif;
+    font-family: "PingFang SC", "Microsoft YaHei Light", "Microsoft YaHei", sans-serif;
+    font-weight: 300;
     font-size: 16px; white-space: pre-line; line-height: 1.9;
   }
   .meta { color: var(--muted); font-size: 13px; margin-top: 8px; }
@@ -86,9 +80,9 @@
   .result-quote { font-size: 17px; }
   /* 生成文案：界面主角（大字），与"原文摘抄"在视觉上明确区分 */
   .copy-main {
-    font-family: "Kaiti SC", "STKaiti", "KaiTi", "SimSun", serif;
-    font-size: 19px; line-height: 1.9; font-weight: 700;
-    letter-spacing: .5px;
+    font-family: "PingFang SC", "Microsoft YaHei Light", "Microsoft YaHei", sans-serif;
+    font-size: 20px; line-height: 1.9; font-weight: 300;
+    letter-spacing: .5px; color: #1f1b16;
   }
   .fusion-card { border: 2px solid var(--accent); background: #fffdf8; }
   .fusion-label { font-size: 12px; color: var(--accent); letter-spacing: 1px; margin-bottom: 10px; }
@@ -120,7 +114,7 @@
 <div class="wrap">
 
   <header>
-    <h1>拾句<span class="seal">拾</span></h1>
+    <h1>拾句</h1>
     <div class="tagline">把吃灰的读书笔记，在需要的时刻递到你手上。</div>
     <span class="badge">离线演示版 · 检索实时计算，改写为预生成演示数据（完整版接入 LLM）</span>
   </header>
