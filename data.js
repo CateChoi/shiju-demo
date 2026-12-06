@@ -11,7 +11,7 @@
  * ============================================================ */
 
 // 情绪标签（与 data/tags.md 保持同步）
-const EMOTION_TAGS = ["独处", "通透", "硬刚", "温柔", "自省", "庆祝"];
+const EMOTION_TAGS = ["独处", "通透", "温柔", "自省", "庆祝"];
 
 // 目标载体（生成改写时按此分格）
 const CARRIERS = [
@@ -140,7 +140,7 @@ const SAMPLE_NOTES = [
     text: "如何暂停时间？\n这是说不出口的祈祷。\n……\n有静止的一千万人陪着我\n耐心等着一瞬\n直到我准备好，说：\n\n\"要有光\"",
     book: "如何暂停时间",
     author: "熊小默",
-    tags: ["独处", "庆祝"],
+    tags: ["独处", "温柔"],
     source: "文章（转引）",
     createdAt: "2026-12-05",
     rewrites: {
@@ -166,7 +166,7 @@ const SAMPLE_NOTES = [
     text: "被别人关注，会为一个人带来多强的满足感啊。年老、死别、比朋友长命的痛苦，就在于缺少被人关心的机会，过不受关注的生活，就是一种痛苦。",
     book: "当尼采哭泣",
     author: "欧文·亚隆",
-    tags: ["自省", "温柔"],
+    tags: ["独处", "温柔"],
     source: "小说",
     createdAt: "2026-12-05",
     rewrites: {
@@ -201,7 +201,7 @@ const SAMPLE_NOTES = [
     text: "一种广阔的视野总是会冲淡悲剧。如果我们爬的足够高，我们总会达到一个高度，悲剧在那儿看起来不再悲惨。",
     book: "当尼采哭泣",
     author: "欧文·亚隆",
-    tags: ["硬刚", "通透"],
+    tags: ["通透"],
     source: "小说",
     createdAt: "2026-12-05",
     rewrites: {
@@ -226,7 +226,7 @@ const SAMPLE_NOTES = [
     text: "只有现在这一瞬间是真实的。到头来，我们只在现今这一刻体验到我们自己。……她不过是来自未来与过去的一个幻影。",
     book: "当尼采哭泣",
     author: "欧文·亚隆",
-    tags: ["通透", "温柔"],
+    tags: ["通透", "自省"],
     source: "小说",
     createdAt: "2026-12-05",
     rewrites: {
@@ -449,24 +449,9 @@ const FUSION_REWRITES = [
     sourceIds: ["n017", "n026"],
   },
   {
-    emotion: "硬刚", carrier: "moments",
-    text: "凭蛛丝织软甲，爬得足够高——细的东西，也能撑住你。",
-    sourceIds: ["n005", "n015"],
-  },
-  {
-    emotion: "硬刚", carrier: "rednote",
-    text: "维系快乐的蛛丝有多细，软甲就有多韧。缰绳是不是别人塞的不重要——把自由抓回来，别被它吓住。",
-    sourceIds: ["n005", "n019"],
-  },
-  {
     emotion: "温柔", carrier: "facetoface",
     text: "小事能带来苦恼，也能带来安慰。你缺的不是坚强，是有人认真听。",
     sourceIds: ["n026", "n012"],
-  },
-  {
-    emotion: "硬刚", carrier: "facetoface",
-    text: "把缰绳从别人手里拿回来。视野够宽，悲剧就淡了。",
-    sourceIds: ["n019", "n015"],
   },
   {
     emotion: "温柔", carrier: "moments",
