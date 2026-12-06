@@ -335,7 +335,7 @@ function markUsed(id) {
 
 function renderLibrary() {
   const box = document.getElementById("library");
-  document.getElementById("lib-count").textContent = `共 ${state.notes.length} 条`;
+  document.getElementById("lib-count").textContent = `共 ${state.notes.length} 条笔记`;
   box.innerHTML = state.notes.map(n => `
     <div class="card">
       <div class="quote">「${esc(n.text)}」</div>
@@ -382,7 +382,7 @@ function importJSON(file) {
       state.notes = notes.map(n => ({ ...n, tags: n.tags?.length ? n.tags : autoTag(n.text), usedCount: n.usedCount || 0 }));
       saveNotes(state.notes);
       renderLibrary();
-    } catch { alert("JSON 格式不对，请检查文件"); }
+    } catch { alert("备份文件不对，请选择之前导出的笔记文件"); }
   };
   reader.readAsText(file);
 }
@@ -404,13 +404,6 @@ document.getElementById("add-btn").onclick = addNote;
 document.getElementById("export-btn").onclick = exportJSON;
 document.getElementById("import-btn").onclick = () => document.getElementById("import-file").click();
 document.getElementById("import-file").onchange = e => { if (e.target.files[0]) importJSON(e.target.files[0]); };
-document.getElementById("reset-btn").onclick = () => {
-  if (confirm("确定重置为示例数据？你录入的笔记会被清掉（可先导出）。")) {
-    localStorage.removeItem(STORAGE_KEY);
-    state.notes = loadNotes();
-    renderLibrary();
-  }
-};
 document.getElementById("mode-retrieve").onclick = function () {
   state.mode = "retrieve";
   this.classList.add("on"); document.getElementById("mode-random").classList.remove("on");
