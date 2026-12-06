@@ -167,7 +167,9 @@ function esc(s) {
 
 function renderResults() {
   const box = document.getElementById("results");
-  const query = document.getElementById("query-input").value.trim();
+  // 自由检索框已移除（随手一拾，点选即出句）；保留容错读取以便未来恢复
+  const queryEl = document.getElementById("query-input");
+  const query = queryEl ? queryEl.value.trim() : "";
 
   if (!state.emotion && !state.carrier && state.mode === "retrieve") {
     box.innerHTML = `<div class="card muted">先选一个情绪或一个使用场景，我来替你拾一句。</div>`;
