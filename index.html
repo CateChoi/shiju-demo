@@ -5,36 +5,66 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>拾句 · 把吃灰的读书笔记，在需要的时刻递到你手上</title>
 <style>
-  /* 自包含样式，不依赖任何 CDN，离线可玩 */
+  /* 自包含样式，不依赖任何 CDN，离线可玩
+     「夜读」主题：夜幕蓝黑 × 金色点缀 × 星空 —— 致意沉浸式阅读体验，贴合笔记库的深夜意象 */
   :root {
-    --ink: #2b2620;
-    --paper: #faf6ef;
-    --card: #ffffff;
-    --accent: #8a6d3b;
-    --accent-soft: #f0e7d8;
-    --muted: #8b8177;
-    --line: #e6dfd3;
-    --ok: #4a7c59;
+    --ink: #e9e4d6;            /* 主文字：暖纸白 */
+    --bg-top: #151827;         /* 夜幕顶部 */
+    --bg-deep: #0b0d16;        /* 夜幕深处 */
+    --card: #181c2a;           /* 卡片 */
+    --accent: #d4b06a;         /* 金色点缀 */
+    --accent-bright: #e8cd8a;
+    --accent-soft: rgba(212, 176, 106, .13);
+    --muted: #948f80;
+    --line: rgba(212, 176, 106, .22);
+    --ok: #8fae8b;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: linear-gradient(180deg, #fbf7f0 0%, #f5edde 100%);
+    font-family: "PingFang SC", "Microsoft YaHei Light", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(1px 1px at 12% 16%, rgba(255,255,255,.55), transparent 60%),
+      radial-gradient(1px 1px at 28% 7%, rgba(255,255,255,.35), transparent 60%),
+      radial-gradient(1.5px 1.5px at 52% 20%, rgba(232,220,190,.5), transparent 60%),
+      radial-gradient(1px 1px at 71% 10%, rgba(255,255,255,.4), transparent 60%),
+      radial-gradient(1px 1px at 86% 26%, rgba(255,255,255,.3), transparent 60%),
+      radial-gradient(1.5px 1.5px at 94% 5%, rgba(232,220,190,.45), transparent 60%),
+      radial-gradient(1px 1px at 40% 34%, rgba(255,255,255,.22), transparent 60%),
+      radial-gradient(1px 1px at 6% 42%, rgba(255,255,255,.25), transparent 60%),
+      radial-gradient(1px 1px at 62% 42%, rgba(255,255,255,.18), transparent 60%),
+      linear-gradient(180deg, var(--bg-top) 0%, var(--bg-deep) 100%);
     background-attachment: fixed;
     color: var(--ink);
     line-height: 1.6;
     padding-bottom: 60px;
   }
+  ::selection { background: var(--accent-soft); }
   .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-  header { padding: 36px 0 8px; }
+  header { padding: 36px 0 8px; position: relative; }
   h1 {
     font-family: "PingFang SC", "Microsoft YaHei Light", "Microsoft YaHei", sans-serif;
-    font-size: 28px; letter-spacing: 5px; font-weight: 300;
+    font-size: 28px; letter-spacing: 5px; font-weight: 300; color: #f4efdc;
   }
-  .tagline { color: var(--muted); margin-top: 4px; font-size: 14px; }
+  /* 月牙装饰 */
+  .moon {
+    position: absolute; right: 8px; top: 30px; width: 44px; height: 44px;
+    border-radius: 50%; box-shadow: inset -14px 10px 0 0 #e6dfc6;
+    opacity: .75; pointer-events: none;
+  }
+  /* ◇—◇ 金色装饰分隔 */
+  .ornament {
+    display: flex; align-items: center; gap: 14px;
+    color: var(--accent); margin: 18px 0 2px; opacity: .8;
+  }
+  .ornament::before, .ornament::after {
+    content: ""; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+  .ornament span { font-size: 11px; letter-spacing: 3px; }
+  .tagline { color: var(--muted); margin-top: 4px; font-size: 14px; letter-spacing: 1px; }
   .badge {
     display: inline-block; margin-top: 10px; font-size: 12px;
-    background: var(--accent-soft); color: var(--accent);
+    background: var(--accent-soft); color: var(--accent-bright);
     padding: 3px 10px; border-radius: 99px;
   }
   nav { display: flex; gap: 8px; margin: 20px 0; border-bottom: 1px solid var(--line); }
@@ -42,13 +72,13 @@
     border: none; background: none; padding: 10px 16px; font-size: 15px;
     color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent;
   }
-  nav button.active { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+  nav button.active { color: var(--accent-bright); border-bottom-color: var(--accent); font-weight: 600; }
   .view { display: none; }
   .view.active { display: block; }
   .card {
-    background: var(--card); border: 1px solid var(--line);
+    background: rgba(24, 28, 42, .88); border: 1px solid var(--line);
     border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;
-    box-shadow: 0 1px 4px rgba(43, 38, 32, .05);
+    box-shadow: 0 2px 14px rgba(0, 0, 0, .28);
   }
   .quote {
     font-family: "PingFang SC", "Microsoft YaHei Light", "Microsoft YaHei", sans-serif;
@@ -58,39 +88,49 @@
   .meta { color: var(--muted); font-size: 13px; margin-top: 8px; }
   .tag {
     display: inline-block; font-size: 12px; background: var(--accent-soft);
-    color: var(--accent); border-radius: 6px; padding: 2px 8px; margin: 6px 6px 0 0;
+    color: var(--accent-bright); border-radius: 6px; padding: 2px 8px; margin: 6px 6px 0 0;
   }
   .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
   .chip {
-    border: 1px solid var(--line); background: var(--card); border-radius: 99px;
+    border: 1px solid var(--line); background: rgba(255,255,255,.04); border-radius: 99px;
     padding: 6px 14px; font-size: 14px; cursor: pointer; color: var(--ink);
+    transition: border-color .15s, background .15s;
   }
-  .chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .chip:hover { border-color: var(--accent); }
+  .chip.on { background: var(--accent); color: #14151e; border-color: var(--accent); font-weight: 600; }
   textarea, input[type=text] {
     width: 100%; border: 1px solid var(--line); border-radius: 8px;
-    padding: 10px 12px; font-size: 14px; font-family: inherit; background: #fff;
+    padding: 10px 12px; font-size: 14px; font-family: inherit;
+    background: #10131f; color: var(--ink);
   }
   textarea { min-height: 90px; resize: vertical; }
+  textarea::placeholder, input::placeholder { color: #6d6a5f; }
   .btn {
     border: none; border-radius: 8px; padding: 10px 18px; font-size: 14px;
-    cursor: pointer; background: var(--accent); color: #fff; margin-top: 8px;
+    cursor: pointer; background: var(--accent); color: #14151e; margin-top: 8px;
+    font-weight: 600;
   }
-  .btn.ghost { background: none; color: var(--muted); border: 1px solid var(--line); }
+  .btn:hover { filter: brightness(1.1); }
+  .btn.ghost { background: none; color: var(--muted); border: 1px solid var(--line); font-weight: normal; }
+  .btn.ghost:hover { color: var(--accent-bright); border-color: var(--accent); filter: none; }
   .btn:disabled { opacity: .4; cursor: default; }
   .result-quote { font-size: 17px; }
   /* 生成文案：界面主角（大字），与"原文摘抄"在视觉上明确区分 */
   .copy-main {
     font-family: "PingFang SC", "Microsoft YaHei Light", "Microsoft YaHei", sans-serif;
     font-size: 20px; line-height: 1.9; font-weight: 300;
-    letter-spacing: .5px; color: #1f1b16;
+    letter-spacing: .5px; color: #f6f1de;
   }
-  .fusion-card { border: 2px solid var(--accent); background: #fffdf8; }
-  .fusion-label { font-size: 12px; color: var(--accent); letter-spacing: 1px; margin-bottom: 10px; }
+  .fusion-card {
+    border: 1.5px solid var(--accent);
+    background: linear-gradient(135deg, rgba(212,176,106,.10), rgba(24,28,42,.92) 55%);
+  }
+  .fusion-label { font-size: 12px; color: var(--accent-bright); letter-spacing: 1px; margin-bottom: 10px; }
   .copy-actions { margin-top: 12px; display: flex; gap: 12px; align-items: center; }
   .copy-actions .btn { margin-top: 0; }
   /* 原文出处与技术细节：收进折叠，不与生成文案抢注意力 */
   .src-details { margin-top: 12px; font-size: 13px; color: var(--muted); }
-  .src-details summary { cursor: pointer; color: var(--accent); font-size: 13px; user-select: none; }
+  .src-details summary { cursor: pointer; color: var(--accent-bright); font-size: 13px; user-select: none; }
   .src-details .quote { font-size: 14px; color: var(--ink); }
   .score-note { font-size: 12px; color: var(--muted); margin-top: 6px; }
   .results-hint {
@@ -104,7 +144,7 @@
     display: flex; border: 1px solid var(--line); border-radius: 99px; overflow: hidden;
   }
   .toggle button { border: none; background: none; padding: 6px 16px; font-size: 13px; cursor: pointer; color: var(--muted); }
-  .toggle button.on { background: var(--ink); color: var(--paper); }
+  .toggle button.on { background: var(--accent); color: #14151e; font-weight: 600; }
   footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 16px; }
   .about-list { margin: 10px 0 0 18px; font-size: 14px; color: var(--ink); }
   .about-list li { margin-bottom: 6px; }
@@ -114,9 +154,11 @@
 <div class="wrap">
 
   <header>
+    <div class="moon"></div>
     <h1>拾句</h1>
     <div class="tagline">把吃灰的读书笔记，在需要的时刻递到你手上。</div>
     <span class="badge">离线演示版 · 检索实时计算，改写为预生成演示数据（完整版接入 LLM）</span>
+    <div class="ornament"><span>◆ 拾一句，照亮此刻 ◆</span></div>
   </header>
 
   <nav>
