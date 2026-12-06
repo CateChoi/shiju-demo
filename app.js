@@ -12,7 +12,7 @@
  *  - 反馈闭环：记录"用了哪条"，为后续召回优化攒数据。
  * ============================================================ */
 
-const STORAGE_KEY = "shiju_notes_v4"; // 数据集变更时递增版本号，避免旧种子缓存
+const STORAGE_KEY = "shiju_notes_v5"; // 数据集变更时递增版本号，避免旧种子缓存
 
 /* ---------- 数据存取 ---------- */
 
@@ -162,7 +162,7 @@ function renderResults() {
   const query = document.getElementById("query-input").value.trim();
 
   if (!state.emotion && !state.carrier && state.mode === "retrieve") {
-    box.innerHTML = `<div class="card muted">先选一个情绪或一个使用场景，再来召回。</div>`;
+    box.innerHTML = `<div class="card muted">先选一个情绪或一个使用场景，我来替你拾一句。</div>`;
     return;
   }
 

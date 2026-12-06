@@ -59,7 +59,7 @@ const SAMPLE_NOTES = [
     createdAt: "2026-12-05",
     rewrites: {
       "moments": "在那颗放荡的行星下溜冰——冰面划出一道微笑，感觉自己活着。",
-      "facetoface": "我不言而信，你情不自禁。",
+      "facetoface": "敬今天——全力以赴的旋转，感觉自己活着。",
     },
   },
   {
@@ -109,6 +109,8 @@ const SAMPLE_NOTES = [
     createdAt: "2026-12-05",
     rewrites: {
       "moments": "人世欢笑。愿你也有一跳远离自身的快乐。",
+      "rednote": "庆祝的意义，是把快乐过成动词——伸展到直不起腰，一跳远离自身。",
+      "facetoface": "人世欢笑。今天值得笑到直不起腰。",
     },
   },
   {
@@ -466,6 +468,16 @@ const FUSION_REWRITES = [
   {
     emotion: "庆祝", carrier: "moments",
     text: "人世欢笑，冰面划出一道微笑——全力以赴的旋转，感觉自己活着。",
+    sourceIds: ["n007", "n003"],
+  },
+  {
+    emotion: "庆祝", carrier: "rednote",
+    text: "祝我们：人世欢笑，冰面微笑——把快乐过成动词，全力以赴地感觉自己活着。",
+    sourceIds: ["n007", "n003"],
+  },
+  {
+    emotion: "庆祝", carrier: "facetoface",
+    text: "敬今天——值得笑到直不起腰的日子，都是好日子。",
     sourceIds: ["n007", "n003"],
   },
   {
