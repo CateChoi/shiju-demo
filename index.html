@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾句 · 把吃灰的读书笔记，在需要的时刻递到你手上</title>
+<style>
+  /* 自包含样式，不依赖任何 CDN，离线可玩 */
+  :root {
+    --ink: #2b2620;
+    --paper: #faf6ef;
+    --card: #ffffff;
+    --accent: #8a6d3b;
+    --accent-soft: #f0e7d8;
+    --muted: #8b8177;
+    --line: #e6dfd3;
+    --ok: #4a7c59;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    padding-bottom: 60px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 36px 0 8px; }
+  h1 { font-size: 26px; letter-spacing: 1px; }
+  .tagline { color: var(--muted); margin-top: 4px; font-size: 14px; }
+  .badge {
+    display: inline-block; margin-top: 10px; font-size: 12px;
+    background: var(--accent-soft); color: var(--accent);
+    padding: 3px 10px; border-radius: 99px;
+  }
+  nav { display: flex; gap: 8px; margin: 20px 0; border-bottom: 1px solid var(--line); }
+  nav button {
+    border: none; background: none; padding: 10px 16px; font-size: 15px;
+    color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent;
+  }
+  nav button.active { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+  .view { display: none; }
+  .view.active { display: block; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;
+  }
+  .quote { font-size: 16px; white-space: pre-line; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  .tag {
+    display: inline-block; font-size: 12px; background: var(--accent-soft);
+    color: var(--accent); border-radius: 6px; padding: 2px 8px; margin: 6px 6px 0 0;
+  }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .chip {
+    border: 1px solid var(--line); background: var(--card); border-radius: 99px;
+    padding: 6px 14px; font-size: 14px; cursor: pointer; color: var(--ink);
+  }
+  .chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  textarea, input[type=text] {
+    width: 100%; border: 1px solid var(--line); border-radius: 8px;
+    padding: 10px 12px; font-size: 14px; font-family: inherit; background: #fff;
+  }
+  textarea { min-height: 90px; resize: vertical; }
+  .btn {
+    border: none; border-radius: 8px; padding: 10px 18px; font-size: 14px;
+    cursor: pointer; background: var(--accent); color: #fff; margin-top: 8px;
+  }
+  .btn.ghost { background: none; color: var(--muted); border: 1px solid var(--line); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .result-quote { font-size: 17px; }
+  /* 生成文案：界面主角（大字），与"原文摘抄"在视觉上明确区分 */
+  .copy-main {
+    font-size: 18px; line-height: 1.8; font-weight: 600;
+    letter-spacing: .3px;
+  }
+  .fusion-card { border: 2px solid var(--accent); background: #fffdf8; }
+  .fusion-label { font-size: 12px; color: var(--accent); letter-spacing: 1px; margin-bottom: 10px; }
+  .copy-actions { margin-top: 12px; display: flex; gap: 12px; align-items: center; }
+  .copy-actions .btn { margin-top: 0; }
+  /* 原文出处与技术细节：收进折叠，不与生成文案抢注意力 */
+  .src-details { margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .src-details summary { cursor: pointer; color: var(--accent); font-size: 13px; user-select: none; }
+  .src-details .quote { font-size: 14px; color: var(--ink); }
+  .score-note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .results-hint {
+    font-size: 13px; color: var(--muted); margin: 4px 2px 12px;
+    padding-left: 10px; border-left: 3px solid var(--accent-soft);
+  }
+  .muted { color: var(--muted); font-size: 13px; }
+  .used-mark { color: var(--ok); font-size: 13px; margin-top: 8px; }
+  .toolbar { display: flex; gap: 10px; align-items: center; margin: 14px 0; flex-wrap: wrap; }
+  .toggle {
+    display: flex; border: 1px solid var(--line); border-radius: 99px; overflow: hidden;
+  }
+  .toggle button { border: none; background: none; padding: 6px 16px; font-size: 13px; cursor: pointer; color: var(--muted); }
+  .toggle button.on { background: var(--ink); color: var(--paper); }
+  footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .about-list { margin: 10px 0 0 18px; font-size: 14px; color: var(--ink); }
+  .about-list li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>拾句</h1>
+    <div class="tagline">把吃灰的读书笔记，在需要的时刻递到你手上。</div>
+    <span class="badge">离线演示版 · 检索实时计算，改写为预生成演示数据（完整版接入 LLM）</span>
+  </header>
+
+  <nav>
+    <button data-view="recall" class="active">召回</button>
+    <button data-view="library">笔记库</button>
+    <button data-view="about">关于</button>
+  </nav>
+
+  <!-- ============ 召回页 ============ -->
+  <section id="view-recall" class="view active">
+    <div class="card">
+      <div class="muted">① 此刻的情绪</div>
+      <div class="chip-row" id="emotion-chips"></div>
+      <div class="muted">② 用在哪里</div>
+      <div class="chip-row" id="carrier-chips"></div>
+      <div class="muted">③ 想表达什么（可不填，多一个检索线索）</div>
+      <input type="text" id="query-input" placeholder="例如：想说说坚持 / 想安慰朋友 / 发个有画面的朋友圈…">
+      <div class="toolbar">
+        <button class="btn" id="go-btn">帮我想一句</button>
+        <div class="toggle">
+          <button id="mode-retrieve" class="on" title="按你此刻的情绪和用途，替你挑出最贴合的句子">懂你</button>
+          <button id="mode-random" title="不挑了，随机翻几句——和「懂你」放在一起，就能看出替你挑的价值（对照实验）">随缘</button>
+        </div>
+      </div>
+    </div>
+    <div id="results"></div>
+  </section>
+
+  <!-- ============ 笔记库页 ============ -->
+  <section id="view-library" class="view">
+    <div class="card">
+      <div class="muted">录入一条新笔记（粘贴原文即可，标签由 AI 自动推断——演示版暂按规则打标）</div>
+      <textarea id="new-text" placeholder="粘贴你摘抄的原文…"></textarea>
+      <div style="display:flex; gap:10px; margin-top:8px;">
+        <input type="text" id="new-book" placeholder="书名" style="flex:1;">
+        <input type="text" id="new-author" placeholder="作者" style="flex:1;">
+      </div>
+      <button class="btn" id="add-btn">存入笔记库</button>
+    </div>
+    <div class="toolbar">
+      <span class="muted" id="lib-count"></span>
+      <button class="btn ghost" id="export-btn">导出 JSON</button>
+      <button class="btn ghost" id="import-btn">导入 JSON</button>
+      <button class="btn ghost" id="reset-btn">重置为示例数据</button>
+      <input type="file" id="import-file" accept=".json" style="display:none;">
+    </div>
+    <div id="library"></div>
+  </section>
+
+  <!-- ============ 关于页 ============ -->
+  <section id="view-about" class="view">
+    <div class="card">
+      <strong>这是什么？</strong>
+      <p style="margin-top:6px; font-size:14px;">
+        读书笔记常常记下就忘，跟收藏夹一样吃灰；等到发朋友圈、安慰朋友时，才"书到用时方恨少"。
+        拾句把你的摘抄按情绪与场景自动打标，在你需要的时刻召回最贴合的那几句，并按目标载体改写成能直接用的文案。
+      </p>
+    </div>
+    <div class="card">
+      <strong>诚实说明（演示边界）</strong>
+      <ul class="about-list">
+        <li>本页为<b>纯前端离线演示</b>：检索在浏览器实时计算，数据存于 localStorage。</li>
+        <li>改写文案为开发期由 LLM 真实生成的<b>预生成演示数据</b>；完整版接入 LLM 实时改写。</li>
+        <li>v2 规划：通过 transformers.js 在浏览器本地运行小型向量模型，实现真正的语义检索（无服务器、无 Key）。</li>
+        <li>所有笔记均为真实摘抄，改写不篡改原意，引用必带出处。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="muted">拾句 · 个人项目 · AI 辅助开发（Vibe Coding）· 数据与观点均来自本人真实读书笔记</div>
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
