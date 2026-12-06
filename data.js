@@ -68,7 +68,7 @@ const SAMPLE_NOTES = [
     createdAt: "2026-12-05",
     rewrites: {
       "moments": "把冬天的冰湖当舞池——一圈转出去，烦恼甩掉了，冰面替我笑了。",
-      "facetoface": "今天转起来吧——转得全力以赴的日子，才叫活着。",
+      "facetoface": "转起来吧——把今天过得全力以赴，才叫活着。",
     },
   },
   {
@@ -169,7 +169,7 @@ const SAMPLE_NOTES = [
     source: "小说",
     createdAt: "2026-12-05",
     rewrites: {
-      "rednote": "由远处观看自己——第一步，是先承认自己有看不清的地方。",
+      "rednote": "站远一点看自己——第一步，是先承认自己有看不清的地方。",
     },
   },
   {
@@ -451,7 +451,7 @@ const FUSION_REWRITES = [
   },
   {
     emotion: "通透", carrier: "rednote",
-    text: "帕斯卡说，烦恼多半来自你没在其中的地方——拉扯你的东西不在当下，回到此刻就好。",
+    text: "帕斯卡说，烦恼多半来自你没抵达的地方——与其被还没发生的事拉扯，不如回到此刻。",
     sourceIds: ["n023", "n013"],
   },
   {
@@ -476,7 +476,7 @@ const FUSION_REWRITES = [
   },
   {
     emotion: "庆祝", carrier: "moments",
-    text: "把快乐过成动词：笑到伸展不开，转到冰面发亮——今天值得为自己欢笑一场。",
+    text: "把快乐过成动词：笑够本，转够圈——今天值得为自己欢笑一场。",
     sourceIds: ["n007", "n003"],
   },
   {
@@ -486,17 +486,17 @@ const FUSION_REWRITES = [
   },
   {
     emotion: "庆祝", carrier: "facetoface",
-    text: "今天的好日子要笑够本——笑到直不起腰的那种。",
+    text: "遇到好日子就大声笑——笑到身边人也跟着弯起嘴角。",
     sourceIds: ["n007", "n003"],
   },
   {
     emotion: "自省", carrier: "rednote",
-    text: "由远处观看自己：你现在的工作，是你想要的，还是儿时别人嘴里的那声称赞？",
+    text: "站远一点看自己：现在的工作，是你想要的，还是儿时别人嘴里的那声称赞？",
     sourceIds: ["n011", "n028"],
   },
   {
     emotion: "自省", carrier: "moments",
-    text: "把自己拿到远处看一看——有些缰绳是自己伸手接下的。看清了，就能放下。",
+    text: "退后一步看自己——有些缰绳，其实是自己伸手接下的；看清了，就能放下。",
     sourceIds: ["n011", "n019"],
   },
 ];
