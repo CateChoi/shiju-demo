@@ -283,7 +283,7 @@ function copyNote(id, btn) {
   if (!n) return;
   const rewrite = state.carrier ? getRewrite(n, state.carrier) : null;
   // 合规署名：复制内容自动附带出处（著作权法第24条"适当引用"要求指明作者与作品名称）
-  copyToClipboard(`${rewrite || n.text}\n\n—— 灵感源自《${n.book}》· ${n.author}`, btn);
+  copyToClipboard(`${rewrite || n.text}\n\n——拾自《${n.book}》·${n.author}`, btn);
 }
 
 function copyFusion(btn) {
@@ -297,7 +297,7 @@ function copyFusion(btn) {
     .filter(Boolean)
     .map(n => `《${n.book}》· ${n.author}`)
     .join("、");
-  copyToClipboard(`${f.text}\n\n—— 灵感源自 ${sources}`, btn);
+  copyToClipboard(`${f.text}\n\n——拾自 ${sources}`, btn);
 }
 
 function copyToClipboard(text, btn) {
