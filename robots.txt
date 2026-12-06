@@ -1,0 +1,30 @@
+# 拾句 (shiju-demo) — CateChoi 原创项目
+# 允许常规搜索引擎收录（方便作品集被检索）
+User-agent: *
+Allow: /
+
+# 以下为 AI 训练/内容抓取类爬虫：拒绝抓取
+# 注意：robots.txt 仅对遵守协议的爬虫有效，对无视协议的爬虫无强制力
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
